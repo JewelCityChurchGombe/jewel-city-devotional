@@ -1,5 +1,20 @@
 const DEVOTIONS = [
 {
+  "date": "2026-11-29",
+  "display": "Sunday, 29 November 2026",
+  "title": "The Rise of Corruption and the Antichrist",
+  "anchorText": "“And such as do wickedly against the covenant shall he corrupt by flatteries: but the people that do know their God shall be strong, and do exploits.”",
+  "anchorRef": "Daniel 11:32 (KJV)",
+  "paragraphs": [
+    "The Antichrist will emerge in a time of great global difficulty; tribulation is inevitable. Yet the concept of the rapture is not about escape. In the deepest darkness, God will shine His light most brilliantly. Daniel prophesied that while some will do wickedly and be corrupted, those who truly know their God will rise in strength and manifest His power (Daniel 11:32). To do exploits is not merely to prophesy; it is to act, and exploits are the direct result of strength gained through spiritual knowledge. Head knowledge says, “God is a healer,” but cannot manifest healing. True knowing is a spiritual faculty: what you truly know, you become.",
+    "Corruption has become normalized; things once heard of only in distant lands are now happening around us. This increase in corruption will usher in the man of peace, who will not come as an overt enemy of Christ but as another Christ, promising peace and solutions. Many will follow his ways, mistaking deception for deliverance. In this hour, much preaching wastes time, flattering man’s ego and draining the spiritual economy. But those who know their God will not be distracted; they will be strong, they will do exploits, they will shine in the darkness.",
+    "Eternal life is to know the only true God, and you were created to know Him (John 17:3). It is entirely possible to know about Him without actually knowing Him. Creation itself reveals God, from the lions, eagles, and trees to the stars in the expanse (Romans 1:20; Psalm 19:1–5). But we cannot come to know God through intellect alone; if knowing Him were dependent on human intellect, God would be partial (Isaiah 55:8–9). Until revelation comes and the spiritual faculty is opened, God cannot be truly known, for “God hath revealed them unto us by His Spirit,” and the Spirit searches the deep things of God (1 Corinthians 2:9–10).",
+    "The human spirit carries three faculties: discernment, intuition, and communion. To know God, two components are indispensable: my spirit and God’s Spirit. As believers grow, the Word of God cuts between soul and spirit (Hebrews 4:12). To know God sincerely, one must invest time and discipline: external noise, constant distractions, and digital clutter cloud the human spirit, and prayer sanitizes the spirit. Intimacy with God must be built daily in private communion, not just during corporate gatherings, because Christianity is not a religion but a living, continuous relationship with the Almighty."
+  ],
+  "reflection": "Is my knowledge of God head knowledge that can say He is a healer, or a knowing that has become healing in me?",
+  "prayer": "Father, open our spiritual faculty and grant us the intimate knowledge of You that is strength, deliver us from the flattery that exalts man above God, and sanitize our spirits in the place of prayer, that in the deepest darkness we may know You, be strong, and do exploits, in Jesus' name. Amen."
+},
+{
   "date": "2026-11-28",
   "display": "Saturday, 28 November 2026",
   "title": "The Candlestick Church: Made Ready for His Appearing",
