@@ -1,3 +1,5 @@
+const SHARE_TEXT='A prayer to carry with you today. Read today\u2019s full devotional here:';
+const SHARE_URL='https://jewelcitychurchgombe.github.io/jewel-city-devotional/';
 document.addEventListener('click',async ev=>{
   const btn=ev.target.closest('.share-prayer');if(!btn)return;
   ev.preventDefault();
@@ -7,12 +9,12 @@ document.addEventListener('click',async ev=>{
   if(blob){
     const f=new File([blob],'jewel-city-prayer-'+date+'.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){
-      try{await navigator.share({files:[f],title:'Jewel City Daily Prayer',text:'Today\u2019s prayer from Jewel City Church, Gombe'});}catch(e){}
+      try{await navigator.share({files:[f],title:'Jewel City Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});}catch(e){}
       return;
     }
-    openShareMenu('Today\u2019s prayer from Jewel City Church, Gombe',new URL(url,location.href).href);
+    openShareMenu(SHARE_TEXT,SHARE_URL);
   }else{
-    openShareMenu('The Jewel City Daily Devotional',location.href);
+    openShareMenu('Read the Jewel City Daily Devotional',SHARE_URL);
   }
 });
 function openShareMenu(text,u){
