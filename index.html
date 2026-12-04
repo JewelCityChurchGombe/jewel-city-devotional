@@ -35,11 +35,12 @@
 </main>
 <footer class='site-foot'><p>© 2026 Jewel City Church, Gombe</p></footer>
 <script src='devotions.js'></script>
+<script src='share-prayer.js'></script>
 <script>
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function headerHTML(e){return `<p class='date'>${esc(e.display)}</p><h2>${esc(e.title)}</h2>`}
 function anchorHTML(e){return `<blockquote class='anchor'><p>${esc(e.anchorText)}</p><cite>${esc(e.anchorRef)}</cite></blockquote>`}
-function bodyHTML(e){const ps=e.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');return anchorHTML(e)+`<div class='body'>${ps}</div><section class='reflection'><h3>Reflection question</h3><p>${esc(e.reflection)}</p></section><section class='prayer'><h3>Closing prayer</h3><p>${esc(e.prayer)}</p></section>`}
+function bodyHTML(e){const ps=e.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');return anchorHTML(e)+`<div class='body'>${ps}</div><section class='reflection'><h3>Reflection question</h3><p>${esc(e.reflection)}</p></section><section class='prayer'><h3>Closing prayer</h3><p>${esc(e.prayer)}</p><button type='button' class='share-prayer' data-date='${esc(e.date)}'>Share prayer</button></section>`}
 const d=DEVOTIONS[0];
 document.getElementById('featured').innerHTML=headerHTML(d)+bodyHTML(d);
 document.getElementById('recent').innerHTML=DEVOTIONS.slice(1,5).map(e=>`<li><a href='archive.html'>${esc(e.display)}</a><span class='sep'>·</span>${esc(e.title)}</li>`).join('');
