@@ -9,8 +9,12 @@ document.addEventListener('click',async ev=>{
   if(blob){
     const f=new File([blob],'jewel-city-prayer-'+date+'.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){
-      try{await navigator.share({files:[f],title:'Jewel City Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});}catch(e){}
-      return;
+      try{
+        await navigator.share({files:[f],title:'Jewel City Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});
+        return;
+      }catch(e){
+        if(e&&e.name==='AbortError')return;
+      }
     }
     openShareMenu(SHARE_TEXT,SHARE_URL);
   }else{
