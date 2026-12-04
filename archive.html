@@ -35,5 +35,6 @@ function anchorHTML(e){return `<blockquote class='anchor'><p>${esc(e.anchorText)
 function bodyHTML(e){const ps=e.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');return anchorHTML(e)+`<div class='body'>${ps}</div><section class='reflection'><h3>Reflection question</h3><p>${esc(e.reflection)}</p></section><section class='prayer'><h3>Closing prayer</h3><p>${esc(e.prayer)}</p><button type='button' class='share-prayer' data-date='${esc(e.date)}'>Share prayer</button></section>`}
 document.getElementById('list').innerHTML=DEVOTIONS.map((e,i)=>{if(i===0){return `<article class='card'>${headerHTML(e)}${bodyHTML(e)}</article>`}return `<details class='card closed'><summary><span class='s-date'>${esc(e.display)}</span><span class='s-title'>${esc(e.title)}</span></summary><div class='entry'>${bodyHTML(e)}</div></details>`}).join('');
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js')});}</script>
 </body>
 </html>
