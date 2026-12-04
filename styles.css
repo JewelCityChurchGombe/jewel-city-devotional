@@ -43,7 +43,16 @@ details.card summary::-webkit-details-marker{display:none}
 details.card[open] summary{border-bottom:1px solid #F0E6DC}
 details.card .entry{padding:2.2rem 1.8rem}
 .site-foot{padding:2rem;text-align:center;color:var(--grey);font-size:.85rem}
-@media(max-width:560px){.card{padding:1.8rem 1.3rem}details.card .entry{padding:1.6rem 1.3rem}details.card summary{padding:1.2rem 1.3rem}}
+@media(max-width:560px){
+main{padding:1.6rem .7rem 2.5rem}
+.card{padding:1.3rem .9rem;border-radius:12px}
+.anchor{padding:.85rem .95rem}
+.reflection{padding:.85rem .95rem}
+.prayer{padding:.85rem .95rem;margin-top:1rem}
+details.card .entry{padding:1.3rem .9rem}
+details.card summary{padding:1.1rem .9rem}
+.share-prayer{width:100%;text-align:center}
+}
 .share-prayer{margin-top:.9rem;display:inline-block;background:var(--maroon);color:#fff;border:none;border-radius:999px;padding:.55rem 1.4rem;font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .2s}
 .share-prayer:hover{background:var(--maroon-2)}
 .share-prayer:disabled{opacity:.55;cursor:default}
