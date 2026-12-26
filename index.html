@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#6E1220">
 </head>
 <body>
-<div id='splash' aria-hidden='true'><img src='wor-logo-gold.png' alt=''><div class='splash-name'><span class='splash-word'>WORD</span><span class='splash-full'>Word of Righteousness</span></div><span class='splash-sub'>Devotional</span></div>
+<div id='splash' aria-hidden='true'><div class='splash-lockup'><img src='wor-logo-gold.png' alt=''><div class='splash-name'><span class='splash-word'>WORD</span><span class='splash-full'><span style='animation-delay:4.30s'>W</span><span style='animation-delay:4.34s'>o</span><span style='animation-delay:4.38s'>r</span><span style='animation-delay:4.42s'>d</span><span style='animation-delay:4.46s'> </span><span style='animation-delay:4.50s'>O</span><span style='animation-delay:4.54s'>f</span><span style='animation-delay:4.58s'> </span><span style='animation-delay:4.62s'>R</span><span style='animation-delay:4.66s'>i</span><span style='animation-delay:4.70s'>g</span><span style='animation-delay:4.74s'>h</span><span style='animation-delay:4.78s'>t</span><span style='animation-delay:4.82s'>e</span><span style='animation-delay:4.86s'>o</span><span style='animation-delay:4.90s'>u</span><span style='animation-delay:4.94s'>s</span><span style='animation-delay:4.98s'>n</span><span style='animation-delay:5.02s'>e</span><span style='animation-delay:5.06s'>s</span><span style='animation-delay:5.10s'>s</span><span style='animation-delay:5.14s'> </span><span style='animation-delay:5.18s'>D</span><span style='animation-delay:5.22s'>e</span><span style='animation-delay:5.26s'>v</span><span style='animation-delay:5.30s'>o</span><span style='animation-delay:5.34s'>t</span><span style='animation-delay:5.38s'>i</span><span style='animation-delay:5.42s'>o</span><span style='animation-delay:5.46s'>n</span><span style='animation-delay:5.50s'>a</span><span style='animation-delay:5.54s'>l</span></span></div></div></div>
 <header class='site'>
 <img class='brand-mark' src='wor-logo-gold.png' alt='Word of Righteousness'>
 <p class='eyebrow'>Word of Righteousness</p>
@@ -56,10 +56,10 @@ document.getElementById('recent').innerHTML=DEVOTIONS.slice(1,5).map(e=>`<li><a 
   document.body.classList.add('splash-lock');
   try{sessionStorage.setItem('worSplash','1')}catch(e){}
   var done=false;
-  function end(){if(done)return;done=true;el.classList.add('splash-out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);document.body.classList.remove('splash-lock')},480)}
+  function end(){if(done)return;done=true;el.classList.add('splash-out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);document.body.classList.remove('splash-lock')},750)}
   el.addEventListener('click',end);
-  setTimeout(function(){el.classList.add('splash-morph')},1200);
-  setTimeout(end,3100);
+  setTimeout(function(){el.classList.add('splash-morph')},4200);
+  setTimeout(end,8700);
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js')});}</script>
