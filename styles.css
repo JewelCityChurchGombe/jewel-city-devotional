@@ -43,7 +43,7 @@ details.card summary::-webkit-details-marker{display:none}
 .s-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--maroon)}
 details.card[open] summary{border-bottom:1px solid #F0E6DC}
 details.card .entry{padding:2.2rem 1.8rem}
-.site-foot{padding:2rem;text-align:center;color:var(--grey);font-size:.85rem}
+.site-foot{padding:2rem;text-align:center;color:var(--grey);font-size:.85rem}.site-foot a{color:var(--gold);text-decoration:none;font-weight:600}.site-foot p+p{margin-top:.35rem}
 @media(max-width:560px){
 main{padding:1.6rem .7rem 2.5rem}
 .card{padding:1.3rem .9rem;border-radius:12px}
