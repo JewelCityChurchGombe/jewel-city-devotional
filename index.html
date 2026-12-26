@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#6E1220">
 </head>
 <body>
+<div id='splash' aria-hidden='true'><img src='wor-logo-gold.png' alt=''><div class='splash-name'><span class='splash-word'>WORD</span><span class='splash-full'>Word of Righteousness</span></div><span class='splash-sub'>Devotional</span></div>
 <header class='site'>
 <img class='brand-mark' src='wor-logo-gold.png' alt='Word of Righteousness'>
 <p class='eyebrow'>Word of Righteousness</p>
@@ -45,6 +46,21 @@ function bodyHTML(e){const ps=e.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');r
 const d=DEVOTIONS[0];
 document.getElementById('featured').innerHTML=headerHTML(d)+bodyHTML(d);
 document.getElementById('recent').innerHTML=DEVOTIONS.slice(1,5).map(e=>`<li><a href='archive.html'>${esc(e.display)}</a><span class='sep'>·</span>${esc(e.title)}</li>`).join('');
+</script>
+<script>
+(function(){
+  var show=true;
+  try{show=!sessionStorage.getItem('worSplash')}catch(e){}
+  var el=document.getElementById('splash');
+  if(!show||!el||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){if(el)el.remove();try{sessionStorage.setItem('worSplash','1')}catch(e){}return}
+  document.body.classList.add('splash-lock');
+  try{sessionStorage.setItem('worSplash','1')}catch(e){}
+  var done=false;
+  function end(){if(done)return;done=true;el.classList.add('splash-out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);document.body.classList.remove('splash-lock')},480)}
+  el.addEventListener('click',end);
+  setTimeout(function(){el.classList.add('splash-morph')},1200);
+  setTimeout(end,3100);
+})();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js')});}</script>
 </body>
