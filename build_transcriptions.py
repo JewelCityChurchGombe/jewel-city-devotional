@@ -3,9 +3,9 @@
 
 Usage: python3 build_transcriptions.py <transcript-slug>
 The featured transcript is the one today's devotional was drawn from; it is
-embedded in full so members can scroll and read it inside the app. All other
-published messages follow as links, and a final link opens the church
-website's sermon page. Run after each nightly edition is published.
+embedded in full so members can scroll and read it inside the app. Two
+buttons follow: one back to today's devotional, one that opens the church
+website's full sermon page in a new tab. Run after each nightly edition is published.
 """
 import html, json, pathlib, re, sys
 
@@ -78,7 +78,7 @@ def build(featured, items):
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>Transcriptions · Word of Righteousness Devotional</title>
+<title>Go Deeper · Word of Righteousness Devotional</title>
 <meta name='description' content='The full, transcribed message behind today's devotional, ready to read.'>
 <link rel='preconnect' href='https://fonts.googleapis.com'>
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
@@ -95,7 +95,7 @@ def build(featured, items):
 <p class='eyebrow'>Word of Righteousness</p>
 <h1>The Daily Devotional</h1>
 <p class='tagline'>A daily portion from the messages preached among us</p>
-<nav><a href='index.html'>Today</a><a href='archive.html'>Archive</a><a href='transcriptions.html' class='active'>Transcriptions</a></nav>
+<nav><a href='index.html'>Today</a><a href='archive.html'>Archive</a><a href='transcriptions.html' class='active'>Go Deeper</a></nav>
 </header>
 <main>
 <section class='card' id='feat'>
@@ -106,25 +106,10 @@ def build(featured, items):
 {featured['body']}
 </div>
 <p class='tr-back'><a href='index.html'>← Read today's devotional</a></p>
-</section>
-<section class='card'>
-<h3 class='block-label'>More messages</h3>
-<p class='tr-count' id='tr-count'></p>
-<ul id='tr-list' class='tr-list'></ul>
-<p class='all-link'><a href='https://jewelcitychurchgombe.github.io/media.html'>Read more transcripts on the Jewel City Church website →</a></p>
+<p class='all-link'><a href='https://jewelcitychurchgombe.github.io/media.html' target='_blank' rel='noopener'>View All Sermons →</a></p>
 </section>
 </main>
 <footer class='site-foot'><p>© 2026 Word of Righteousness</p><p><a href='https://github.com/JewelCityChurchGombe/jewel-city-devotional/releases/download/v1.0/word-devotional.apk'>Install the Android app</a></p></footer>
-<script>
-const TRANSCRIPTS = {data};
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-document.getElementById('tr-count').textContent = TRANSCRIPTS.length + ' more messages';
-document.getElementById('tr-list').innerHTML = TRANSCRIPTS.map(e =>
-  `<li><a class='tr-item' href='https://jewelcitychurchgombe.github.io/transcripts/${{e.u}}.html'>`+
-  `<span class='tr-meta'><span>${{esc(e.d)}}</span>${{e.t?`<span class='tr-tag'>${{esc(e.t)}}</span>`:''}}</span>`+
-  `<h4>${{esc(e.h)}}</h4><p>${{esc(e.p)}}</p><span class='tr-go'>Read transcript →</span></a></li>`
-).join('');
-</script>
 </body>
 </html>
 """
