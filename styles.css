@@ -2,6 +2,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased}
 .site{background:linear-gradient(140deg,var(--maroon) 0%,var(--maroon-2) 100%);color:#fff;text-align:center;padding:4rem 1.5rem 2.5rem}
+.brand-mark{display:block;margin:0 auto .6rem;height:84px;width:auto}
 .eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .site h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;margin:.35rem 0 .5rem}
 .tagline{color:#E9DCD3;font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem}
