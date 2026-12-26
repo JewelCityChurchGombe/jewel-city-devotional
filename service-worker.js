@@ -1,4 +1,4 @@
-/* Jewel City Daily Devotional service worker.
+/* Word of Righteousness Devotional service worker.
    Network-first: content is always fresh when online (the devotional
    updates daily); the cache is the offline fallback, never the source. */
 const CACHE = 'jc-devotional-v1';

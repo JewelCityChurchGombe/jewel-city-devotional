@@ -11,11 +11,11 @@ document.addEventListener('click',async ev=>{
   if(blob){
     let shared=false;
     try{
-      const f=new File([blob],'jewel-city-prayer-'+date+'.png',{type:'image/png'});
+      const f=new File([blob],'word-of-righteousness-prayer-'+date+'.png',{type:'image/png'});
       let can=false;
       try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){can=false;}
       if(can&&navigator.share){
-        const p=navigator.share({files:[f],title:'Jewel City Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});
+        const p=navigator.share({files:[f],title:'Word of Righteousness Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});
         const raced=await Promise.race([
           p.then(function(){return true;},function(err){return {err:err};}),
           new Promise(function(res){setTimeout(function(){res('stalled');},3000);})
@@ -32,7 +32,7 @@ document.addEventListener('click',async ev=>{
 });
 function openShareMenu(hasImage,u,imgUrl,date){
   let m=document.getElementById('share-menu');if(m)m.remove();
-  const text=hasImage?SHARE_TEXT:('Read the Jewel City Daily Devotional. '+SHARE_TEXT);
+  const text=hasImage?SHARE_TEXT:('Read the Word of Righteousness Devotional. '+SHARE_TEXT);
   const enc=encodeURIComponent(text+' '+u);
   m=document.createElement('div');m.id='share-menu';
   let html="<a href='https://wa.me/?text="+enc+"' target='_blank' rel='noopener'>WhatsApp</a>"
