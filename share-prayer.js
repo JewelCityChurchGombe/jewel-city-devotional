@@ -1,5 +1,5 @@
 const SHARE_TEXT='A prayer to carry with you today. Read today\u2019s full devotional here:';
-const SHARE_URL='https://jewelcitychurchgombe.github.io/jewel-city-devotional/';
+const SHARE_URL='https://jewelcitychurchgombe.github.io/word-devotional/';
 const _prayerCache={};
 function fetchPrayer(date){
   if(!date)return Promise.resolve(null);
