@@ -1,34 +1,44 @@
 const SHARE_TEXT='A prayer to carry with you today. Read today\u2019s full devotional here:';
 const SHARE_URL='https://jewelcitychurchgombe.github.io/jewel-city-devotional/';
+const _prayerCache={};
+function fetchPrayer(date){
+  if(!date)return Promise.resolve(null);
+  if(_prayerCache[date])return Promise.resolve(_prayerCache[date]);
+  if(_prayerCache['pending-'+date])return _prayerCache['pending-'+date];
+  const p=fetch('images/prayer-'+date+'.png',{cache:'no-cache'})
+    .then(function(r){return r.ok?r.blob():null;})
+    .then(function(b){if(b)_prayerCache[date]=b;delete _prayerCache['pending-'+date];return b;})
+    .catch(function(){delete _prayerCache['pending-'+date];return null;});
+  _prayerCache['pending-'+date]=p;
+  return p;
+}
+function warmPrayer(){
+  const btn=document.querySelector('.share-prayer');
+  if(btn&&btn.getAttribute('data-date'))fetchPrayer(btn.getAttribute('data-date'));
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',warmPrayer);}else{warmPrayer();}
+
 document.addEventListener('click',async ev=>{
   let btn=null;
   try{btn=(ev.target&&ev.target.closest)?ev.target.closest('.share-prayer'):null;}catch(e){btn=null;}
   if(!btn)return;
   if(ev.cancelable)ev.preventDefault();
-  const date=btn.getAttribute('data-date')||'',imgUrl='images/prayer-'+date+'.png';
-  let blob=null;
-  try{const r=await fetch(imgUrl);if(r.ok)blob=await r.blob();}catch(e){}
+  const date=btn.getAttribute('data-date')||'';
+  const blob=await fetchPrayer(date);
   if(blob){
-    let shared=false;
     try{
       const f=new File([blob],'word-of-righteousness-prayer-'+date+'.png',{type:'image/png'});
       let can=false;
       try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}));}catch(e){can=false;}
       if(can&&navigator.share){
-        const p=navigator.share({files:[f],title:'Word of Righteousness Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});
-        const raced=await Promise.race([
-          p.then(function(){return true;},function(err){return {err:err};}),
-          new Promise(function(res){setTimeout(function(){res('stalled');},3000);})
-        ]);
-        if(raced===true){shared=true;}
-        else if(raced&&raced.err&&raced.err.name==='AbortError'){return;}
+        await navigator.share({files:[f],title:'Word of Righteousness Daily Prayer',text:SHARE_TEXT,url:SHARE_URL});
+        return;
       }
     }catch(e){
       if(e&&e.name==='AbortError')return;
     }
-    if(shared)return;
   }
-  openShareMenu(blob,SHARE_URL,imgUrl,date);
+  openShareMenu(blob,SHARE_URL,'images/prayer-'+date+'.png',date);
 });
 function openShareMenu(hasImage,u,imgUrl,date){
   let m=document.getElementById('share-menu');if(m)m.remove();
