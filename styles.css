@@ -60,18 +60,18 @@ details.card summary{padding:1.1rem .9rem}
 #share-menu{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:440px;background:#fff;border:1px solid #EADFDA;border-bottom:none;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(45,20,25,.18);padding:1rem 1.2rem;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;z-index:50}
 #share-menu a,#share-menu .copy-link{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;color:var(--maroon-2);background:var(--paper);border:1px solid #EADFDA;border-radius:999px;padding:.5rem 1.1rem;text-decoration:none;cursor:pointer}
 
-/* Launch splash: black field, gold lockup, WORD spreading into the full name */
+/* Launch splash: black field, gold lockup, WORD spreading into the full name (reference video: static lockup, logo centred at 50%) */
 #splash{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease}
 #splash.splash-out{opacity:0;pointer-events:none}
-.splash-lockup{display:flex;flex-direction:column;align-items:center;gap:.95rem;animation:splashZoom 4.2s cubic-bezier(.2,.7,.3,1) both}
-#splash img{width:min(38vw,11.5rem);height:auto}
+.splash-lockup{display:flex;flex-direction:column;align-items:center;gap:.65rem;transform:translateY(1rem)}
+#splash img{width:min(55.4vw,320px);height:auto}
 .splash-name{display:grid;place-items:center;width:100%}
 .splash-word,.splash-full{grid-area:1/1;text-align:center;white-space:nowrap;font-family:'Inter',system-ui,sans-serif;color:#C89000}
-.splash-word{font-weight:700;font-size:clamp(1.5rem,5.8vw,2.3rem);letter-spacing:.12em;transition:letter-spacing 1.5s cubic-bezier(.4,0,.2,1),opacity 1.1s ease .35s}
-.splash-full{font-weight:600;font-size:clamp(.98rem,4.3vw,1.45rem);letter-spacing:.02em}
+.splash-word{font-weight:700;font-size:clamp(1.2rem,4.9vw,1.9rem);letter-spacing:.08em;transition:letter-spacing 1.5s cubic-bezier(.4,0,.2,1),opacity 1.1s ease .35s}
+.splash-full{font-weight:600;font-size:clamp(1rem,5.2vw,1.6rem);letter-spacing:.02em}
 .splash-full span{opacity:0;animation:splashLetter .5s ease forwards;display:inline-block}
-#splash.splash-morph .splash-word{letter-spacing:.9em;opacity:0}
-@keyframes splashZoom{from{transform:scale(.78)}to{transform:scale(1.04)}}
+.splash-full b{font-weight:800}
+#splash.splash-morph .splash-word{letter-spacing:3.8em;opacity:0}
 @keyframes splashLetter{to{opacity:1}}
 body.splash-lock{overflow:hidden}
 @media (prefers-reduced-motion: reduce){#splash{display:none}}
