@@ -109,7 +109,7 @@ def build(featured, items):
 <p class='all-link'><a href='https://jewelcitychurchgombe.github.io/media.html' target='_blank' rel='noopener'>View All Sermons →</a></p>
 </section>
 </main>
-<footer class='site-foot'><p>© 2026 Word of Righteousness</p><p><a href='https://github.com/JewelCityChurchGombe/jewel-city-devotional/releases/download/v1.0/word-devotional.apk'>Install the Android app</a></p></footer>
+<footer class='site-foot'><p>© 2026 Word of Righteousness</p><p><a href='https://github.com/JewelCityChurchGombe/word-devotional/releases/download/v1.0/word-devotional.apk'>Install the Android app</a></p></footer>
 </body>
 </html>
 """
